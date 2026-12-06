@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dde7ff;
+  --color-brand-200: #c2d3ff;
+  --color-brand-300: #93b1fd;
+  --color-brand-400: #5f87f8;
+  --color-brand-500: #3d68f0;
+  --color-brand-600: #2c52dd;
+  --color-brand-700: #2342bd;
+  --color-brand-800: #1f3897;
+  --color-brand-900: #1d3175;
+}
+
+body {
+  @apply bg-[#eef2fa] text-slate-700 antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.05),0_8px_24px_-12px_rgb(30_56_151/0.18)];
+  }
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply border-b border-slate-200 bg-slate-50 px-5 py-3 text-left text-xs font-semibold text-slate-600;
+  }
+  .data-table td {
+    @apply border-b border-slate-100 px-5 py-3 align-top;
+  }
+}
+
+/* Soft blue wash with a faint lattice, for the pages seen before and around sign-in. */
+@utility bg-lattice {
+  background-color: #e9effd;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(95 135 248 / 0.35), transparent 70%),
+    radial-gradient(45rem 28rem at 0% 30%, rgb(56 189 248 / 0.22), transparent 70%),
+    radial-gradient(rgb(35 66 189 / 0.13) 1px, transparent 1.5px);
+  background-size: auto, auto, 22px 22px;
+}
+
+.toast {
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

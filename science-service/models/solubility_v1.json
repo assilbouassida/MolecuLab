@@ -1,0 +1,90 @@
+{
+  "name": "solubility",
+  "version": "2",
+  "target": "LogS (log10 de la solubilité en mol/L)",
+  "algorithm": "gradient",
+  "algorithm_label": "Gradient boosting (arbres)",
+  "trained_on": "2026-12-06",
+  "n_molecules": 8554,
+  "datasets": "ESOL (Delaney, 2004) et AqSolDB (Sorkun et al., 2019)",
+  "dataset_files": {
+    "delaney-processed.csv": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+    "curated-solubility-dataset.tab": "5370aa67615adb2f11806ed1aaed37c2bf91e634d36ebaf40509c16d5cede8a0"
+  },
+  "cleaning": {
+    "lignes ESOL": 1128,
+    "lignes AqSolDB": 9982,
+    "écartées : plusieurs composants": 1027,
+    "écartées : sources en désaccord (G2/G4)": 418,
+    "écartées : sans carbone": 71,
+    "écartées : structure refusée": 2
+  },
+  "feature_version": "2",
+  "n_features": 1241,
+  "feature_names_sha256": "d86652af7c1dc581bbe0fa868be7ee8c9471dfbfd7a4906e8521360225b4269a",
+  "model_sha256": "603958762a639e7f49c3104ff37e398522de4f847923c4ac2203100d5a7f7235",
+  "versions": {
+    "rdkit": "2026.09.3",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5"
+  },
+  "cross_validation_rmse": {
+    "moyenne": 2.3036597239110033,
+    "equation_esol": 1.2511160185733066,
+    "ridge": 0.9416098643060817,
+    "foret": 0.792846964753365,
+    "gradient": 0.7610117642243717
+  },
+  "test_metrics": {
+    "aleatoire": {
+      "rmse": 0.8411738379955135,
+      "mae": 0.5761757188934857,
+      "r2": 0.8744443662459273,
+      "n_train": 6843,
+      "n_test": 1711
+    },
+    "squelette": {
+      "rmse": 1.2126560606984518,
+      "mae": 0.8979552301036977,
+      "r2": 0.688242486571099,
+      "n_train": 6843,
+      "n_test": 1711
+    }
+  },
+  "baselines_rmse": {
+    "aleatoire": {
+      "moyenne": 2.374804964547739,
+      "equation_esol": 1.393163375608826
+    },
+    "squelette": {
+      "moyenne": 2.3370817167025564,
+      "equation_esol": 1.6810998989848056
+    }
+  },
+  "applicability_domain": [
+    {
+      "similarity_from": 0.0,
+      "similarity_to": 0.3,
+      "n": 311,
+      "rmse": 1.2550023274735214
+    },
+    {
+      "similarity_from": 0.3,
+      "similarity_to": 0.5,
+      "n": 876,
+      "rmse": 1.2442622434176807
+    },
+    {
+      "similarity_from": 0.5,
+      "similarity_to": 0.7,
+      "n": 415,
+      "rmse": 1.16975706030102
+    },
+    {
+      "similarity_from": 0.7,
+      "similarity_to": 1.0,
+      "n": 109,
+      "rmse": 0.9682082114655414
+    }
+  ]
+}
